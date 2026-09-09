@@ -300,13 +300,41 @@
       line-height: 1.75;
     }
     .about__credentials {
-      margin-top: 1.5rem;
+      margin-top: 1.4rem;
       padding: 1.2rem 1.4rem;
       background: var(--white);
       border: 1px solid var(--beige-dark);
       font-size: 0.85rem;
       color: var(--muted);
       line-height: 1.7;
+    }
+    .about__photo {
+      position: relative;
+    }
+    .about__photo img {
+      display: block;
+      position: relative;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border: 1px solid var(--beige-dark);
+      background: var(--beige);
+    }
+    .about__photo::before {
+      content: "";
+      position: absolute;
+      inset: 0.9rem -0.9rem -0.9rem 0.9rem;
+      border: 1px solid var(--accent-blue);
+      pointer-events: none;
+    }
+    .about__photo-caption {
+      margin-top: 2.1rem;
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-style: italic;
+      line-height: 1.6;
+      color: var(--navy-light);
     }
     .about__credentials strong {
       color: var(--navy);
@@ -670,122 +698,6 @@
       color: rgba(255,255,255,0.6);
     }
 
-    /* ── Live webinar ─────────────────────────────────────────── */
-    .webinar {
-      background: var(--beige);
-      text-align: center;
-    }
-    .webinar h2::after {
-      margin-left: auto;
-      margin-right: auto;
-    }
-    .webinar__sub {
-      font-family: var(--font-display);
-      font-size: 1.15rem;
-      font-style: italic;
-      color: var(--navy-light);
-      line-height: 1.6;
-      max-width: 480px;
-      margin: 0 auto 1.5rem;
-    }
-    .webinar__intro {
-      font-size: 0.95rem;
-      line-height: 1.75;
-      max-width: 540px;
-      margin: 0 auto 2.5rem;
-    }
-    .webinar__details {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1.5rem;
-      max-width: 640px;
-      margin: 0 auto 2.5rem;
-      text-align: left;
-    }
-    @media (min-width: 640px) {
-      .webinar__details {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-    .webinar__detail-card {
-      padding: 1.6rem 1.6rem;
-      background: var(--white);
-      border: 1px solid var(--beige-dark);
-    }
-    .webinar__detail-label {
-      font-family: var(--font-body);
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--accent-blue);
-      margin-bottom: 0.85rem;
-    }
-    .webinar__facts {
-      list-style: none;
-      font-size: 0.85rem;
-      color: var(--body-text);
-      line-height: 1.55;
-    }
-    .webinar__facts li {
-      padding: 0.4rem 0;
-      border-bottom: 1px dashed var(--beige-dark);
-    }
-    .webinar__facts li:last-child { border: none; }
-    .webinar__facts strong {
-      color: var(--navy);
-      font-weight: 600;
-    }
-    .webinar__price {
-      font-family: var(--font-display);
-      font-size: 1.7rem;
-      font-style: italic;
-      color: var(--navy);
-      line-height: 1.2;
-      margin-bottom: 0.35rem;
-    }
-    .webinar__price-sub {
-      font-size: 0.85rem;
-      color: var(--muted);
-      line-height: 1.55;
-    }
-    .webinar__cta {
-      display: inline-block;
-      background: var(--navy);
-      color: var(--white);
-      font-family: var(--font-body);
-      font-size: 0.92rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      text-decoration: none;
-      padding: 1.05rem 2.6rem;
-      border: none;
-      cursor: pointer;
-      transition: background 0.25s ease, transform 0.2s ease;
-      margin-top: 0.5rem;
-    }
-    .webinar__cta:hover {
-      background: var(--navy-light);
-      transform: translateY(-1px);
-    }
-    .webinar__cta-meta {
-      margin-top: 1rem;
-      font-size: 0.82rem;
-      color: var(--muted);
-      letter-spacing: 0.02em;
-    }
-    .webinar__ps {
-      max-width: 540px;
-      margin: 2.5rem auto 0;
-      padding-top: 2rem;
-      border-top: 1px solid var(--beige-dark);
-      font-size: 0.85rem;
-      font-style: italic;
-      line-height: 1.7;
-      color: var(--muted);
-    }
-
     /* ── Newsletter / Lead Magnet CTA ────────────────────────── */
     .signup {
       background: var(--beige);
@@ -907,7 +819,8 @@
       :root { --section-py: 6rem; }
 
       .about__layout {
-        grid-template-columns: 1fr;
+        grid-template-columns: 1fr minmax(260px, 340px);
+        gap: 3.5rem;
       }
     }
 
@@ -1022,7 +935,19 @@
             through grace, community, and the kind of practical guidance that actually 
             fits into a real mother's life.
           </p>
-          <div class="about__credentials fade-in">
+        </div>
+
+        <div class="about__aside fade-in">
+          <div class="about__photo">
+            <img src="img/susan-conradie.jpg"
+                 alt="Susan Conradie, registered dietitian, outdoors at golden hour"
+                 width="900" height="1125" loading="lazy">
+          </div>
+          <p class="about__photo-caption">
+            &ldquo;You don&rsquo;t need another diet. You need to remember who
+            you were made to be.&rdquo;
+          </p>
+          <div class="about__credentials">
             <strong>Susan Conradie, RD</strong><br>
             BSc Dietetics · Registered with the HPCSA<br>
             13 years clinical experience · @dietitiansusan
@@ -1075,65 +1000,10 @@
     </div>
   </section>
 
-  <!-- ── Live webinar — hides itself after 22 Aug 10:00 SAST ── -->
-  <section class="webinar" id="webinar" data-expire="2026-08-22T10:00:00+02:00">
-    <div class="container">
-      <div class="section-label fade-in">Live Webinar &middot; Saturday 22 August</div>
-      <h2 class="fade-in">Eating to the Glory of God, Live</h2>
-      <p class="webinar__sub fade-in">
-        Learning to eat from a place of grace, not guilt.
-      </p>
-      <p class="webinar__intro fade-in">
-        One hour, live, together &mdash; the teaching closest to my heart, in full.
-        Where your identity lives when the scale keeps moving, why the diet cycle
-        keeps failing you, what to add in instead of cut out, and the healing that
-        comes before eating differently. Then it&rsquo;s your turn: ask me anything.
-        Near the end I&rsquo;ll also show you plainly what The Nourished Table
-        involves, for those who&rsquo;ve been asking &mdash; and if that&rsquo;s not
-        why you come, the hour is still fully yours. Come as you are. There is
-        nothing to prepare &mdash; only something to receive.
-      </p>
-
-      <div class="webinar__details fade-in">
-        <div class="webinar__detail-card">
-          <div class="webinar__detail-label">When &amp; Where</div>
-          <ul class="webinar__facts">
-            <li><strong>Date:</strong> Saturday, 22 August</li>
-            <li><strong>Time:</strong> 09:00&ndash;10:00 (SAST)</li>
-            <li><strong>Format:</strong> Live online &middot; 60 minutes</li>
-          </ul>
-        </div>
-        <div class="webinar__detail-card">
-          <div class="webinar__detail-label">Your Seat</div>
-          <div class="webinar__price">R100</div>
-          <p class="webinar__price-sub">
-            The full hour of teaching and open Q&amp;A. Your seat is confirmed the
-            moment your payment goes through.
-          </p>
-        </div>
-      </div>
-
-      <div class="fade-in">
-        <a href="https://pay.yoco.com/healthy-bites?amount=100.00&amp;reference=WEBINAR-22AUG-2026" class="webinar__cta" target="_blank" rel="noopener noreferrer">
-          Reserve your seat &middot; R100
-        </a>
-        <p class="webinar__cta-meta">
-          After payment you'll receive the joining link by email before the webinar.
-        </p>
-      </div>
-
-      <p class="webinar__ps fade-in">
-        New here? <a href="/blog/eating-to-the-glory-of-god.html">Watch the original
-        talk</a> first &mdash; free, 44 minutes, and the best introduction to
-        everything we'll go deeper into together.
-      </p>
-    </div>
-  </section>
-
   <!-- ── The Nourished Table — full program section ──────────── -->
   <section class="program" id="program">
     <div class="container">
-      <div class="section-label fade-in">Cohort 2 · Kickoff 5 September</div>
+      <div class="section-label fade-in">The Program · Next groups in 2027</div>
       <div class="program__name fade-in">The Nourished Table</div>
       <h2 class="fade-in">An 8-week group coaching journey for Christian mothers.</h2>
 
@@ -1143,6 +1013,10 @@
           a quiet WhatsApp circle through the week, a Friday journal page, and a live
           group call with me on Saturdays. Eight weeks of being walked alongside —
           not eight weeks of more information.
+        </p>
+        <p>
+          Two groups have now walked this road together. The next groups open in
+          <strong>2027</strong>, and the waiting list is where they&rsquo;ll be filled from.
         </p>
       </div>
 
@@ -1235,7 +1109,7 @@
         </details>
       </div>
 
-      <!-- Investment + dates -->
+      <!-- Investment + rhythm -->
       <div class="program__details fade-in">
         <div class="program__detail-card">
           <div class="program__detail-label">The Investment</div>
@@ -1246,13 +1120,13 @@
           </p>
         </div>
         <div class="program__detail-card">
-          <div class="program__detail-label">Key Dates</div>
+          <div class="program__detail-label">How It Runs</div>
           <ul class="program__dates">
-            <li><strong>Applications close:</strong> Tuesday, 1 September</li>
-            <li><strong>Kickoff meet-and-greet:</strong> Saturday, 5 September</li>
-            <li><strong>Cohort starts:</strong> Monday, 7 September</li>
-            <li><strong>Cohort ends:</strong> Saturday, 7 November</li>
-            <li><strong>Live calls:</strong> Saturdays, with one off-week mid-programme</li>
+            <li><strong>Length:</strong> 8 weeks, plus one off-week mid-programme</li>
+            <li><strong>Mondays:</strong> a short video teaching</li>
+            <li><strong>Through the week:</strong> a quiet WhatsApp circle</li>
+            <li><strong>Fridays:</strong> a journal page to sit with</li>
+            <li><strong>Saturdays:</strong> a live group call with me</li>
           </ul>
         </div>
       </div>
@@ -1269,25 +1143,22 @@
         <p>If that's you, you're in the right place.</p>
       </div>
 
-      <!-- Apply CTA -->
+      <!-- Waiting list CTA -->
       <div class="fade-in">
-        <a href="https://tally.so/r/EkvP84" class="program__apply" target="_blank" rel="noopener noreferrer">
-          Apply for The Nourished Table
+        <a href="https://tally.so/r/LZrL4G?utm_source=website&amp;utm_medium=program_section&amp;utm_campaign=waiting_list" class="program__apply" target="_blank" rel="noopener noreferrer">
+          Join the 2027 waiting list
         </a>
         <p class="program__apply-meta">
-          I'll read every application personally and reply within 48 hours.
-        </p>
-        <p class="program__apply-meta" data-expire="2026-08-22T10:00:00+02:00">
-          Still deciding? <a href="#webinar" style="color: rgba(255,255,255,0.85);">Join
-          the live webinar on 22 August</a> and ask me anything first.
+          No payment, no commitment — just your name on the list. When the 2027
+          groups open, you'll hear from me first.
         </p>
       </div>
 
       <p class="program__ps fade-in">
-        P.S. The application is just an application — not a commitment to pay.
-        Once I review it, I'll send you a personal reply with payment details if
-        it's a fit, or a kind suggestion of a different next step if I think the
-        timing isn't right yet. The seat is yours to claim, not yours to lose.
+        P.S. I keep these groups small on purpose. Adding your name now simply
+        means you won't miss the door when it opens in 2027 — and I'll write to
+        you personally before it does. The seat is yours to claim, not yours to
+        lose.
       </p>
     </div>
   </section>
@@ -1406,7 +1277,7 @@
 
     document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
 
-    // Hide time-limited blocks (e.g. the live webinar) once their date has passed
+    // Hide any time-limited block once its data-expire date has passed
     document.querySelectorAll('[data-expire]').forEach((el) => {
       if (new Date() >= new Date(el.dataset.expire)) el.style.display = 'none';
     });
