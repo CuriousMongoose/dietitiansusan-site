@@ -687,6 +687,22 @@
       color: rgba(255,255,255,0.6);
       letter-spacing: 0.02em;
     }
+    .program__whatsapp {
+      display: inline-block;
+      margin-top: 0.75rem;
+      background: transparent;
+      color: var(--beige);
+      border: 1px solid rgba(245,239,230,0.7);
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 0.85rem 1.8rem;
+      transition: background 0.25s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+    .program__whatsapp:hover { background: var(--beige); color: var(--navy); border-color: var(--beige); }
     .program__ps {
       max-width: 540px;
       margin: 2.5rem auto 0;
@@ -856,10 +872,15 @@
       }
     }
 
+    @media (max-width: 760px) {
+      .site-nav__inner { flex-direction: column; gap: 0.45rem; padding: 0.7rem 1rem; }
+      .site-nav__links { flex-wrap: wrap; justify-content: center; gap: 0.35rem 1.1rem; }
+      .site-nav__links a { white-space: nowrap; font-size: 0.74rem; }
+      section[id] { scroll-margin-top: 8.5rem; }
+    }
+
     @media (max-width: 480px) {
-      .site-nav__links { gap: 1.2rem; }
-      .site-nav__links a { font-size: 0.78rem; }
-      .hero { min-height: 90vh; padding-top: 5rem; }
+      .hero { min-height: 90vh; padding-top: 9rem; }
       :root { --section-py: 3.5rem; }
     }
   </style>
@@ -1242,10 +1263,14 @@
           Applications are open. I read every one personally and reply within
           48 hours.
         </p>
-        <p class="program__apply-meta">
+        <p class="program__apply-meta" style="margin-top: 2rem;">
           Not ready to apply yet?
-          <a href="https://chat.whatsapp.com/Ec7si7AJYl4KfOpiqWQ6Z7" target="_blank" rel="noopener noreferrer">Join my WhatsApp updates group</a>
-          and you&rsquo;ll hear when the next group opens.
+        </p>
+        <a href="https://chat.whatsapp.com/Ec7si7AJYl4KfOpiqWQ6Z7" class="program__whatsapp" target="_blank" rel="noopener noreferrer">
+          Join my WhatsApp updates group
+        </a>
+        <p class="program__apply-meta">
+          You&rsquo;ll hear there when the next group opens.
         </p>
       </div>
 
